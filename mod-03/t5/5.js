@@ -92,4 +92,55 @@ const picArray = [
   },
 ];
 
+/*
+miten tehdään kuva
+    const i = document.createElement('img');                // create img element
+    i.src = 'https://via.placeholder.com/320';               // set src attribute
+    i.alt = 'Cat';  
+
+
+
+miten lisätään teksti 
+    const t = document.createTextNode('Here is some of text with a picture.');  // create text node
+
+    const p = document.createElement('p');                  // create p element
+    p.appendChild(t);                                       // add text to p element
+
+
+
+*/
+
 // add your code here
+const section = document.querySelector('#pictures');
+
+for (let picture of picArray) {
+  const article = document.createElement('article');
+  article.classList.add('card');
+
+  const h2 = document.createElement('h2');
+  const h2teksti = document.createTextNode(picture.title);
+  h2.appendChild(h2teksti);
+
+  const figure = document.createElement('figure');
+
+  const img = document.createElement('img');
+  img.src = picture.image.medium;
+  img.alt = picture.description;
+
+  const figcaption = document.createElement('figcaption');
+  const figteksti = document.createTextNode(picture.caption);
+  figcaption.appendChild(figteksti);
+
+  figure.appendChild(img);
+  figure.appendChild(figcaption);
+
+  const p = document.createElement('p');
+  const pteksti = document.createTextNode(picture.description);
+  p.appendChild(pteksti);
+
+  article.appendChild(h2);
+  article.appendChild(figure);
+  article.appendChild(p);
+
+  section.appendChild(article);
+}
