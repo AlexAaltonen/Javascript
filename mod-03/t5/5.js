@@ -119,6 +119,8 @@ for (let picture of picArray) {
 
   const h2 = document.createElement('h2');
   const h2teksti = document.createTextNode(picture.title);
+  //h2.innertext = picture.title;
+  //h2.textContent = picture.title;
   h2.appendChild(h2teksti);
 
   const figure = document.createElement('figure');
